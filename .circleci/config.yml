@@ -3,7 +3,10 @@ version: 2.1
 jobs:
   build:
     docker:
-      - image: headspace/hs-node:8.9 # primary container
+      - image: 092878131597.dkr.ecr.us-west-2.amazonaws.com/headspace/hs-node:latest # primary container
+        aws_auth:
+          aws_access_key_id: $AWS_ACCESS_KEY_ID
+          aws_secret_access_key: $AWS_SECRET_ACCESS_KEY
         environment:
           NODE_ENV: test
     working_directory: ~/nice-request
