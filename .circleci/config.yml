@@ -16,7 +16,6 @@ jobs:
       - run:
           name: Install dependencies
           command: |
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> ~/.npmrc
             yarn
 
       - run:
@@ -41,6 +40,7 @@ jobs:
           name: Maybe publish
           command: |
             if [ "${CIRCLE_BRANCH}" == "master" ]; then
+              echo "//npm.pkg.github.com/:_authToken=${GH_TOKEN}" >> ~/.npmrc
               npm publish
             fi
 
