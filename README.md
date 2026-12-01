@@ -4,11 +4,20 @@ nice-request is a promise based library to facilitate service to service communi
 
 ## Installation
 
-Run this command in a terminal session to add nice-request to your project:
+nice-request is published to GitHub Packages. Add this to your project's `.npmrc`, using a token with the `read:packages` scope:
 
 ```
-npm install nice-request --save
+@headspacemeditation:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GH_TOKEN}
 ```
+
+Then run this command in a terminal session to add nice-request to your project:
+
+```
+npm install @headspacemeditation/nice-request --save
+```
+
+and require it as `require('@headspacemeditation/nice-request')`.
 
 ## API
 
@@ -22,7 +31,7 @@ The setup method should be invoked when the express server is initialized with t
 ```javascript
 
 const Logger = require('some-logger')
-const niceRequest = require('nice-request');
+const niceRequest = require('@headspacemeditation/nice-request');
 
 const logger = new Logger();
 
@@ -35,7 +44,7 @@ The request method is to be used to make HTTP requests. It accepts one argument,
 Successful requests will result in a fulfilled promise with the value of the response.body. Failed requests will result in a rejected promise with a nice error.
 
 ```javascript
-const niceRequest = require('nice-request');
+const niceRequest = require('@headspacemeditation/nice-request');
 
 niceRequest.request({
     url: `http://some-api/users`, // desired resource
